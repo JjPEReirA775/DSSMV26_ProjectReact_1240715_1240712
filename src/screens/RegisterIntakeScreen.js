@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
-import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
+import { View, Text, TextInput, Button, ScrollView, Pressable, StyleSheet } from 'react-native';
 import AppContext from '../store/AppContext';
-import { lookupVehicle, intakeReset } from '../actions/intakeActions';
+import { lookupVehicle, intakeReset, partToggled, answerSalvageable } from '../actions/intakeActions';
 
 class RegisterIntakeScreen extends Component {
     static contextType = AppContext;
@@ -20,10 +20,11 @@ class RegisterIntakeScreen extends Component {
     };
 
     render() {
-        const { loading, error, vehicle } = this.context.state.intake;
+        const { loading, error, vehicle, salvageable } = this.context.state.intake;
+        const parts = this.context.state.parts;
 
         return (
-            <View style={styles.container}>
+            <ScrollView contentContainerStyle={styles.container}>
                 <Text style={styles.label}>Vehicle VIN</Text>
 
                 <TextInput
@@ -44,8 +45,50 @@ class RegisterIntakeScreen extends Component {
                     </Text>
                 )}
 
-                <Button title="Confirm" onPress={this.onConfirmPress} disabled={loading} />
-            </View>
+                <Button title="Confirm" onPress={this.onConfirmPress} disabled={loading || parts.loading} />
+
+                {vehicle && (
+                    <View style={styles.question}>
+                        <Text style={styles.label}>Is this vehicle salvageable?</Text>
+                        <View style={styles.answers}>
+                            <Button
+                                title="Yes"
+                                onPress={() => answerSalvageable(true, vehicle, this.context.dispatch)}
+                                disabled={parts.loading || salvageable === true}
+                            />
+                            <Button
+                                title="No"
+                                onPress={() => answerSalvageable(false, vehicle, this.context.dispatch)}
+                                disabled={parts.loading || salvageable === false}
+                            />
+                        </View>
+                    </View>
+                )}
+
+                {salvageable === false && <Text>Vehicle is not salvageable.</Text>}
+
+                {salvageable === true && (
+                    <View>
+                        {parts.loading && <Text>Loading parts...</Text>}
+                        {parts.error && <Text style={styles.error}>{parts.error}</Text>}
+                        {parts.items && parts.items.length === 0 && <Text>No parts found.</Text>}
+                        {parts.items && parts.items.map((part) => (
+                            <Pressable
+                                key={part._id}
+                                style={[styles.part, parts.selected.includes(part._id) && styles.partSelected]}
+                                onPress={() => this.context.dispatch(partToggled(part._id))}
+                            >
+                                <Text>
+                                    {parts.selected.includes(part._id) ? '☑' : '☐'} {part.name ?? JSON.stringify(part)}
+                                </Text>
+                            </Pressable>
+                        ))}
+                        {parts.items && parts.items.length > 0 && (
+                            <Text style={styles.result}>Selected: {parts.selected.length}</Text>
+                        )}
+                    </View>
+                )}
+            </ScrollView>
         );
     }
 }
@@ -53,9 +96,13 @@ class RegisterIntakeScreen extends Component {
 export default RegisterIntakeScreen;
 
 const styles = StyleSheet.create({
-    container: { flex: 1, padding: 16, justifyContent: 'center' },
+    container: { flexGrow: 1, padding: 16, justifyContent: 'center' },
     label: { fontSize: 16, marginBottom: 8 },
     input: { borderWidth: 1, borderColor: '#999', borderRadius: 8, padding: 12, marginBottom: 12 },
     error: { color: '#dc2626', marginBottom: 12 },
     result: { fontSize: 16, marginBottom: 12 },
+    question: { marginTop: 16, marginBottom: 12 },
+    answers: { flexDirection: 'row', justifyContent: 'space-around' },
+    part: { borderWidth: 1, borderColor: '#999', borderRadius: 8, padding: 12, marginTop: 8 },
+    partSelected: { borderColor: '#2563eb', backgroundColor: '#dbeafe' },
 });
