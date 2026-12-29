@@ -1,22 +1,10 @@
-import React, {Component} from 'react';
-import {View, Text} from 'react-native';
+import AppNavigator from './navigation/appNavigator.js';
+import AppProvider from './store/AppProvider';
 
-class App extends Component {
-    constructor(props) {
-        super(props);
-        this.state = {
-            title: 'DSSMV: React-native example',
-        };
-    }
-
-    render() {
-        const title = this.state.title;
-        return (
-            <View style={{paddingVertical: 50, paddingHorizontal: 16}}>
-                <Text>{title}</Text>
-            </View>
-        );
-    }
+export default function App() {
+    return (
+        <AppProvider>
+            <AppNavigator/>
+        </AppProvider>
+    );
 }
-
-export default App;
