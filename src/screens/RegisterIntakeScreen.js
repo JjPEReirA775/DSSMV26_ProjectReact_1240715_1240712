@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { View, Text, TextInput, Button, StyleSheet } from 'react-native';
 import AppContext from '../store/AppContext';
-import { lookupVehicle, intakeReset } from '../actions/intakeActions';
+import { lookupVehicle, registerVehicle, intakeReset } from '../actions/intakeActions';
 
 class RegisterIntakeScreen extends Component {
     static contextType = AppContext;
@@ -19,8 +19,13 @@ class RegisterIntakeScreen extends Component {
         lookupVehicle(this.state.vin, this.context.dispatch);
     };
 
+    onSavePress = () => {
+        const { vehicle } = this.context.state.intake;
+        registerVehicle({ ...vehicle, isSalvageable: false, parts: [] }, this.context.dispatch);
+    };
+
     render() {
-        const { loading, error, vehicle } = this.context.state.intake;
+        const { loading, error, vehicle, saved } = this.context.state.intake;
 
         return (
             <View style={styles.container}>
@@ -45,6 +50,8 @@ class RegisterIntakeScreen extends Component {
                 )}
 
                 <Button title="Confirm" onPress={this.onConfirmPress} disabled={loading} />
+                {saved && <Text style={styles.result}>Vehicle registered successfully.</Text>}
+                {vehicle && <Button title="Save vehicle" onPress={this.onSavePress} disabled={loading} />}
             </View>
         );
     }

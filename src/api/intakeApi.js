@@ -1,0 +1,32 @@
+import { request } from './restdbApi';
+
+const toRestdb = (v) => {
+    const doc = {
+        VIN: v.vin,
+        Make: v.make,
+        Model: v.model,
+        Year: v.year,
+        is_salvageable: v.isSalvageable,
+    };
+    if (v.parts && v.parts.length > 0) doc.parts = v.parts;   // o Java só enviava parts se não estivessem vazias
+    return doc;
+};
+
+export const fromRestdb = (d) => ({
+    _id: d._id,
+    vin: d.VIN,
+    make: d.Make,
+    model: d.Model,
+    year: d.Year,
+    isSalvageable: d.is_salvageable,
+    parts: d.parts ?? [],
+});
+
+export async function postIntake(vehicle) {
+    console.log('POST intakes:', JSON.stringify(toRestdb(vehicle)));
+    const saved = await request('intakes', {
+        method: 'POST',
+        body: JSON.stringify(toRestdb(vehicle)),
+    });
+    return fromRestdb(saved);
+}
