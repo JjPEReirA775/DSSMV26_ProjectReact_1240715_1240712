@@ -3,6 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import RegisterIntakeScreen from '../screens/RegisterIntakeScreen';
+import RegistryScreen from '../screens/RegistryScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -16,6 +17,7 @@ export default function AppNavigator() {
                     options={{ title: 'Register Intake' }}
                 />
                 <Stack.Screen name="Home" component={HomeScreen} />
+                <Stack.Screen name="Registry" component={RegistryScreen} />
             </Stack.Navigator>
         </NavigationContainer>
     );

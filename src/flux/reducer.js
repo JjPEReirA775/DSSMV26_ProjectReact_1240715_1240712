@@ -1,7 +1,7 @@
 import {
     INTAKE_STARTED, INTAKE_LOOKUP_SUCCESS, INTAKE_FAILURE, INTAKE_RESET, INTAKE_SAVE_STARTED, INTAKE_SAVE_SUCCESS, INTAKE_SAVE_FAILURE,
     PARTS_STARTED, PARTS_SUCCESS, PARTS_FAILURE, PART_TOGGLED,
-    SALVAGE_ANSWERED,
+    SALVAGE_ANSWERED, REGISTRY_STARTED, REGISTRY_SUCCESS, REGISTRY_FAILURE,
 } from '../actions/actionTypes';
 import { initialState } from './initialState';
 
@@ -40,6 +40,12 @@ export default function reducer(state, action) {
                 : [...state.parts.selected, id];                 // não estava: junta
             return { ...state, parts: { ...state.parts, selected } };
         }
+        case REGISTRY_STARTED:
+            return { ...state, registry: { ...state.registry, loading: true, error: null } };
+        case REGISTRY_SUCCESS:
+            return { ...state, registry: { loading: false, error: null, data: action.payload.vehicles } };
+        case REGISTRY_FAILURE:
+            return { ...state, registry: { ...state.registry, loading: false, error: action.payload.error } };
         default:
             return state;
     }

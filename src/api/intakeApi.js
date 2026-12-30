@@ -29,3 +29,8 @@ export async function postIntake(vehicle) {
     });
     return fromRestdb(saved);
 }
+
+export async function getIntakes() {
+    const docs = await request('intakes', { headers: { 'cache-control': 'no-cache' } });
+    return docs.map(fromRestdb);
+}
