@@ -4,6 +4,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import RegisterIntakeScreen from '../screens/RegisterIntakeScreen';
 import RegistryScreen from '../screens/RegistryScreen';
+import InventoryScreen from '../screens/InventoryScreen';
+import HistoryScreen from '../screens/HistoryScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -18,6 +20,8 @@ export default function AppNavigator() {
                 />
                 <Stack.Screen name="Home" component={HomeScreen} />
                 <Stack.Screen name="Registry" component={RegistryScreen} />
+                <Stack.Screen name="Inventory" component={InventoryScreen} />
+                <Stack.Screen name="History" component={HistoryScreen} />
             </Stack.Navigator>
         </NavigationContainer>
     );

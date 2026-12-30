@@ -2,6 +2,8 @@ import {
     INTAKE_STARTED, INTAKE_LOOKUP_SUCCESS, INTAKE_FAILURE, INTAKE_RESET, INTAKE_SAVE_STARTED, INTAKE_SAVE_SUCCESS, INTAKE_SAVE_FAILURE,
     PARTS_STARTED, PARTS_SUCCESS, PARTS_FAILURE, PART_TOGGLED,
     SALVAGE_ANSWERED, REGISTRY_STARTED, REGISTRY_SUCCESS, REGISTRY_FAILURE,
+    INVENTORY_STARTED, INVENTORY_SUCCESS, INVENTORY_FAILURE,
+    HISTORY_STARTED, HISTORY_SUCCESS, HISTORY_FAILURE,
 } from '../actions/actionTypes';
 import { initialState } from './initialState';
 
@@ -46,6 +48,18 @@ export default function reducer(state, action) {
             return { ...state, registry: { loading: false, error: null, data: action.payload.vehicles } };
         case REGISTRY_FAILURE:
             return { ...state, registry: { ...state.registry, loading: false, error: action.payload.error } };
+        case INVENTORY_STARTED:
+            return { ...state, inventory: { ...state.inventory, loading: true, error: null } };
+        case INVENTORY_SUCCESS:
+            return { ...state, inventory: { loading: false, error: null, data: action.payload.parts } };
+        case INVENTORY_FAILURE:
+            return { ...state, inventory: { ...state.inventory, loading: false, error: action.payload.error } };
+        case HISTORY_STARTED:
+            return { ...state, history: { ...state.history, loading: true, error: null } };
+        case HISTORY_SUCCESS:
+            return { ...state, history: { loading: false, error: null, data: action.payload.vehicles } };
+        case HISTORY_FAILURE:
+            return { ...state, history: { ...state.history, loading: false, error: action.payload.error } };
         default:
             return state;
     }
