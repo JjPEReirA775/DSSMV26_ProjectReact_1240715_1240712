@@ -18,7 +18,7 @@ export default function reducer(state, action) {
         case INTAKE_SAVE_STARTED:
             return { ...state, intake: { ...state.intake, loading: true } };
         case INTAKE_SAVE_SUCCESS:
-            return { ...state, intake: { ...state.intake, loading: false, saved: true } };
+            return { ...state, intake: { ...initialState.intake, saved: true }, parts: initialState.parts };
         case INTAKE_SAVE_FAILURE:
             return { ...state, intake: { ...state.intake, loading: false, error: action.payload.error } };
         case SALVAGE_ANSWERED:

@@ -23,7 +23,6 @@ export const fromRestdb = (d) => ({
 });
 
 export async function postIntake(vehicle) {
-    console.log('POST intakes:', JSON.stringify(toRestdb(vehicle)));
     const saved = await request('intakes', {
         method: 'POST',
         body: JSON.stringify(toRestdb(vehicle)),

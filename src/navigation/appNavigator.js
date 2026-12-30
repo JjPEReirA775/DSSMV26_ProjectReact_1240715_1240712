@@ -16,7 +16,6 @@ export default function AppNavigator() {
                     options={{ title: 'Register Intake' }}
                 />
                 <Stack.Screen name="Home" component={HomeScreen} />
-                <Stack.Screen name="Intake" component={RegisterIntakeScreen} />
             </Stack.Navigator>
         </NavigationContainer>
     );

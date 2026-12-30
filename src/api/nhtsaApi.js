@@ -8,7 +8,6 @@ export async function decodeVin(vin) {
             `https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvalues/${vin}?format=json`,
             { signal: controller.signal }
         );
-        console.log('NHTSA respondeu', res.status);
         if (!res.ok) throw new Error(`NHTSA ${res.status}`);
 
         const r = (await res.json()).Results?.[0];

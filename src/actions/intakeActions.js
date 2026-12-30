@@ -3,7 +3,7 @@ import {
     PARTS_STARTED, PARTS_SUCCESS, PARTS_FAILURE, PART_TOGGLED,
     SALVAGE_ANSWERED,
 } from './actionTypes';
-import { validateVin, validateYear } from './validators';
+import { validateVin, validateYear, validateSalvage } from './validators';
 import { decodeVin } from '../api/nhtsaApi';
 import { postIntake } from '../api/intakeApi'
 import { getParts } from '../api/partsApi';
@@ -60,11 +60,35 @@ export const lookupVehicle = async (rawVin, dispatch) => {
 };
 
 export const registerVehicle = async (vehicle, dispatch) => {
-  dispatch(intakeSaveStarted());
-  try {
-    await postIntake(vehicle);
-    dispatch(intakeSaveSuccess());
-  } catch (e) {
-    dispatch(intakeSaveFailure(e.message));
-  }
+    dispatch(intakeSaveStarted());
+    try {
+        await postIntake(vehicle);
+        dispatch(intakeSaveSuccess());
+    } catch (e) {
+        const message = e.message.includes('Already exists')
+            ? 'This vehicle is already registered.'
+            : e.message;
+        dispatch(intakeSaveFailure(message));
+    }
+};
+
+export const submitIntake = async (intake, parts, dispatch) => {
+    const { vehicle, salvageable } = intake;
+
+    const chosen = salvageable
+        ? (parts.items ?? [])
+            .filter((p) => parts.selected.includes(p._id))
+            .map((p) => ({
+                name: p.name,
+                associatedVIN: vehicle.vin,
+                associatedModel: vehicle.model,
+                associatedMake: vehicle.make,
+                associatedYear: vehicle.year,
+            }))
+        : [];
+
+    const error = validateSalvage(salvageable, chosen.length);
+    if (error) return dispatch(intakeSaveFailure(error));
+
+    return registerVehicle({ ...vehicle, isSalvageable: salvageable, parts: chosen }, dispatch);
 };

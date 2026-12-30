@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { View, Text, TextInput, Button, ScrollView, Pressable, StyleSheet } from 'react-native';
 import AppContext from '../store/AppContext';
-import { lookupVehicle, registerVehicle, intakeReset, partToggled, answerSalvageable } from '../actions/intakeActions';
+import { lookupVehicle, submitIntake, intakeReset, partToggled, answerSalvageable } from '../actions/intakeActions';
 
 class RegisterIntakeScreen extends Component {
     static contextType = AppContext;
@@ -20,8 +20,8 @@ class RegisterIntakeScreen extends Component {
     };
 
     onSavePress = () => {
-        const { vehicle } = this.context.state.intake;
-        registerVehicle({ ...vehicle, isSalvageable: false, parts: [] }, this.context.dispatch);
+        const { intake, parts } = this.context.state;
+        submitIntake(intake, parts, this.context.dispatch);
     };
 
     render() {
@@ -52,7 +52,6 @@ class RegisterIntakeScreen extends Component {
 
                 <Button title="Confirm" onPress={this.onConfirmPress} disabled={loading || parts.loading} />
                 {saved && <Text style={styles.result}>Vehicle registered successfully.</Text>}
-                {vehicle && <Button title="Save vehicle" onPress={this.onSavePress} disabled={loading} />}
 
                 {vehicle && (
                     <View style={styles.question}>
@@ -94,6 +93,13 @@ class RegisterIntakeScreen extends Component {
                             <Text style={styles.result}>Selected: {parts.selected.length}</Text>
                         )}
                     </View>
+                )}
+                {vehicle && (
+                    <Button
+                        title="Save vehicle"
+                        onPress={this.onSavePress}
+                        disabled={loading || parts.loading || salvageable === null}
+                    />
                 )}
             </ScrollView>
         );

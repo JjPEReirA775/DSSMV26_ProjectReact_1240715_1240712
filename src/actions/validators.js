@@ -4,7 +4,15 @@ export const validateVin = (vin) => {
     return null;
 };
 
+export const validateSalvage = (salvageable, selectedCount) => {
+    if (salvageable === null) return 'Please answer if the vehicle is salvageable.';
+    if (salvageable && selectedCount === 0) return 'Please select at least one part.';
+    return null;
+};
+
 export const validateYear = (year) =>
     year > 0 && year < 1980
         ? "Vehicle rejected: The system doesn't accept models prior to 1980."
         : null;
+
+        
