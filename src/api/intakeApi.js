@@ -34,3 +34,9 @@ export async function getIntakes() {
     const docs = await request('intakes', { headers: { 'cache-control': 'no-cache' } });
     return docs.map(fromRestdb);
 }
+
+// guarda no intake só as peças que ainda estão no veículo
+export const updateIntakeParts = (id, parts) =>
+    request(`intakes/${id}`, { method: 'PATCH', body: JSON.stringify({ parts }) });
+
+export const deleteIntake = (id) => request(`intakes/${id}`, { method: 'DELETE' });

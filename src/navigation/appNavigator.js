@@ -6,6 +6,7 @@ import RegisterIntakeScreen from '../screens/RegisterIntakeScreen';
 import RegistryScreen from '../screens/RegistryScreen';
 import InventoryScreen from '../screens/InventoryScreen';
 import HistoryScreen from '../screens/HistoryScreen';
+import VehicleScreen from '../screens/VehicleScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -22,6 +23,7 @@ export default function AppNavigator() {
                 <Stack.Screen name="Registry" component={RegistryScreen} />
                 <Stack.Screen name="Inventory" component={InventoryScreen} />
                 <Stack.Screen name="History" component={HistoryScreen} />
+                <Stack.Screen name="Vehicle" component={VehicleScreen} />
             </Stack.Navigator>
         </NavigationContainer>
     );

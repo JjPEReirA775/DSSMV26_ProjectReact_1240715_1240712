@@ -4,4 +4,5 @@ export const initialState = {
     registry: { loading: false, error: null, data: [] },
     inventory: { loading: false, error: null, data: [] },
     history: { loading: false, error: null, data: [] },
+    disposal: { loading: false, error: null },
 };

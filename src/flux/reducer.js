@@ -4,6 +4,7 @@ import {
     SALVAGE_ANSWERED, REGISTRY_STARTED, REGISTRY_SUCCESS, REGISTRY_FAILURE,
     INVENTORY_STARTED, INVENTORY_SUCCESS, INVENTORY_FAILURE,
     HISTORY_STARTED, HISTORY_SUCCESS, HISTORY_FAILURE,
+    DISPOSAL_STARTED, DISPOSAL_FAILURE, DISPOSAL_RESET, PARTS_MOVED, VEHICLE_DISCARDED,
 } from '../actions/actionTypes';
 import { initialState } from './initialState';
 
@@ -60,6 +61,21 @@ export default function reducer(state, action) {
             return { ...state, history: { loading: false, error: null, data: action.payload.vehicles } };
         case HISTORY_FAILURE:
             return { ...state, history: { ...state.history, loading: false, error: action.payload.error } };
+        case DISPOSAL_STARTED:
+            return { ...state, disposal: { loading: true, error: null } };
+        case DISPOSAL_FAILURE:
+            return { ...state, disposal: { loading: false, error: action.payload.error } };
+        case DISPOSAL_RESET:
+            return { ...state, disposal: initialState.disposal };
+        case PARTS_MOVED: {
+            const { id, parts } = action.payload;
+            const data = state.registry.data.map((v) => (v._id === id ? { ...v, parts } : v));
+            return { ...state, registry: { ...state.registry, data } };
+        }
+        case VEHICLE_DISCARDED: {
+            const data = state.registry.data.filter((v) => v._id !== action.payload.id);
+            return { ...state, registry: { ...state.registry, data }, disposal: initialState.disposal };
+        }
         default:
             return state;
     }

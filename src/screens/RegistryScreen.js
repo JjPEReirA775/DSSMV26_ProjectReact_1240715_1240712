@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { View, Text, FlatList, Button, StyleSheet } from 'react-native';
+import { View, Text, FlatList, Button, Pressable, StyleSheet } from 'react-native';
 import AppContext from '../store/AppContext';
 import { fetchRegistry } from '../actions/registryActions';
 
@@ -15,10 +15,13 @@ class RegistryScreen extends Component {
     };
 
     renderItem = ({ item }) => (
-        <View style={styles.item}>
+        <Pressable
+            style={styles.item}
+            onPress={() => this.props.navigation.navigate('Vehicle', { id: item._id })}
+        >
             <Text style={styles.model}>{item.model || 'Unknown model'}</Text>
             <Text style={styles.vin}>{item.vin}</Text>
-        </View>
+        </Pressable>
     );
 
     render() {
