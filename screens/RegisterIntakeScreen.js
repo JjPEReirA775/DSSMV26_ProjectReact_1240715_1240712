@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { View, Text, TextInput, Button, ScrollView, Pressable, StyleSheet } from 'react-native';
-import AppContext from '../store/AppContext';
-import { lookupVehicle, submitIntake, intakeReset, partToggled, answerSalvageable } from '../actions/intakeActions';
+import AppContext from '../context/AppContext';
+import { lookupVehicle, submitIntake, intakeReset, partToggled, answerSalvageable } from '../context/IntakeActions';
 
 class RegisterIntakeScreen extends Component {
     static contextType = AppContext;

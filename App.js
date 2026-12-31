@@ -1,5 +1,5 @@
-import AppNavigator from './navigation/appNavigator.js';
-import AppProvider from './store/AppProvider';
+import AppNavigator from './navigation/appNavigator';
+import AppProvider from './context/AppProvider';
 
 export default function App() {
     return (

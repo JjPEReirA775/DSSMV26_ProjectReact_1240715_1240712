@@ -1,5 +1,5 @@
 import { INVENTORY_STARTED, INVENTORY_SUCCESS, INVENTORY_FAILURE, INVENTORY_PART_REMOVED } from './actionTypes';
-import { getInventory, deleteFromInventory } from '../api/inventoryApi';
+import { getInventory, deleteFromInventory } from '../service/inventoryApi';
 
 export const inventoryStarted = () => ({ type: INVENTORY_STARTED });
 export const inventorySuccess = (parts) => ({ type: INVENTORY_SUCCESS, payload: { parts } });

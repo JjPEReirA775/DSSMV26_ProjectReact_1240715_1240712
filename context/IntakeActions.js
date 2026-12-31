@@ -4,9 +4,9 @@ import {
     SALVAGE_ANSWERED,
 } from './actionTypes';
 import { validateVin, validateYear, validateSalvage } from './validators';
-import { decodeVin } from '../api/nhtsaApi';
-import { postIntake } from '../api/intakeApi'
-import { getParts } from '../api/partsApi';
+import { decodeVin } from '../service/nhtsaApi';
+import { postIntake } from '../service/intakeApi'
+import { getParts } from '../service/partsApi';
 
 export const intakeStarted = () => ({ type: INTAKE_STARTED });
 export const intakeLookupSuccess = (vehicle) => ({ type: INTAKE_LOOKUP_SUCCESS, payload: { vehicle } });

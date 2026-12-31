@@ -1,4 +1,4 @@
-import { request } from './restdbApi';
+import { request } from './Service';
 
 export const getInventory = () =>
     request('inventory', { headers: { 'cache-control': 'no-cache' } });

@@ -1,4 +1,4 @@
-import { API_URL, API_KEY } from '../config';
+import { API_URL, API_KEY } from '../config/api';
 
 export async function request(path, options = {}) {
   const res = await fetch(API_URL + path, {

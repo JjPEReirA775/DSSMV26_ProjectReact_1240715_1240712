@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { Provider } from './AppContext';
-import reducer from '../flux/reducer';
-import { initialState } from '../flux/initialState';
+import reducer from './Reducer';
+import { initialState } from './initialState';
 
 class AppProvider extends Component {
     constructor(props) {

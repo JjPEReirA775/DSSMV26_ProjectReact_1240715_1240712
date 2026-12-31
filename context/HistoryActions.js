@@ -1,5 +1,5 @@
 import { HISTORY_STARTED, HISTORY_SUCCESS, HISTORY_FAILURE } from './actionTypes';
-import { getHistory } from '../api/historyApi';
+import { getHistory } from '../service/historyApi';
 
 export const historyStarted = () => ({ type: HISTORY_STARTED });
 export const historySuccess = (vehicles) => ({ type: HISTORY_SUCCESS, payload: { vehicles } });

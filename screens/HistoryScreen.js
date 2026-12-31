@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { View, Text, FlatList, Button, StyleSheet } from 'react-native';
-import AppContext from '../store/AppContext';
-import { fetchHistory } from '../actions/historyActions';
+import AppContext from '../context/AppContext';
+import { fetchHistory } from '../context/HistoryActions';
 
 class HistoryScreen extends Component {
     static contextType = AppContext;

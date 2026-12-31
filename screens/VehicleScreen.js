@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { View, Text, Button, ScrollView, Pressable, Alert, StyleSheet } from 'react-native';
-import AppContext from '../store/AppContext';
-import { movePartsToInventory, discardVehicle, disposalReset } from '../actions/vehicleActions';
+import AppContext from '../context/AppContext';
+import { movePartsToInventory, discardVehicle, disposalReset } from '../context/VehicleActions';
 
 class VehicleScreen extends Component {
     static contextType = AppContext;

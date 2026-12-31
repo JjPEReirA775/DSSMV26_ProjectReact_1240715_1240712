@@ -1,9 +1,9 @@
 import {
     DISPOSAL_STARTED, DISPOSAL_FAILURE, DISPOSAL_RESET, PARTS_MOVED, VEHICLE_DISCARDED,
 } from './actionTypes';
-import { updateIntakeParts, deleteIntake } from '../api/intakeApi';
-import { addToInventory } from '../api/inventoryApi';
-import { addToHistory } from '../api/historyApi';
+import { updateIntakeParts, deleteIntake } from '../service/intakeApi';
+import { addToInventory } from '../service/inventoryApi';
+import { addToHistory } from '../service/historyApi';
 
 export const disposalStarted = () => ({ type: DISPOSAL_STARTED });
 export const disposalFailure = (error) => ({ type: DISPOSAL_FAILURE, payload: { error } });

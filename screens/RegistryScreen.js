@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { View, Text, FlatList, Button, Pressable, StyleSheet } from 'react-native';
-import AppContext from '../store/AppContext';
-import { fetchRegistry } from '../actions/registryActions';
+import AppContext from '../context/AppContext';
+import { fetchRegistry } from '../context/RegistryActions';
 
 class RegistryScreen extends Component {
     static contextType = AppContext;

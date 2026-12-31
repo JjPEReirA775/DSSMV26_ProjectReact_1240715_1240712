@@ -1,5 +1,5 @@
 import { REGISTRY_STARTED, REGISTRY_SUCCESS, REGISTRY_FAILURE } from './actionTypes';
-import { getIntakes } from '../api/intakeApi';
+import { getIntakes } from '../service/intakeApi';
 
 export const registryStarted = () => ({ type: REGISTRY_STARTED });
 export const registrySuccess = (vehicles) => ({ type: REGISTRY_SUCCESS, payload: { vehicles } });

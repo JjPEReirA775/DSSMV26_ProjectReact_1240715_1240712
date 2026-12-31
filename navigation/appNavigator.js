@@ -6,7 +6,7 @@ import RegisterIntakeScreen from '../screens/RegisterIntakeScreen';
 import RegistryScreen from '../screens/RegistryScreen';
 import InventoryScreen from '../screens/InventoryScreen';
 import HistoryScreen from '../screens/HistoryScreen';
-import VehicleScreen from '../screens/VehicleScreen.js';
+import VehicleScreen from '../screens/VehicleScreen';
 
 const Stack = createNativeStackNavigator();
 

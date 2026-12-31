@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { View, Text, FlatList, Button, Pressable, Alert, StyleSheet } from 'react-native';
-import AppContext from '../store/AppContext';
-import { fetchInventory, sellParts } from '../actions/inventoryActions';
+import AppContext from '../context/AppContext';
+import { fetchInventory, sellParts } from '../context/InventoryActions';
 
 class InventoryScreen extends Component {
     static contextType = AppContext;

@@ -5,7 +5,7 @@ import {
     INVENTORY_STARTED, INVENTORY_SUCCESS, INVENTORY_FAILURE, INVENTORY_PART_REMOVED,
     HISTORY_STARTED, HISTORY_SUCCESS, HISTORY_FAILURE,
     DISPOSAL_STARTED, DISPOSAL_FAILURE, DISPOSAL_RESET, PARTS_MOVED, VEHICLE_DISCARDED,
-} from '../actions/actionTypes';
+} from './actionTypes';
 import { initialState } from './initialState';
 
 export default function reducer(state, action) {
