@@ -6,3 +6,5 @@ export const getInventory = () =>
 // o restdb aceita um array e cria um registo por peça
 export const addToInventory = (parts) =>
     request('inventory', { method: 'POST', body: JSON.stringify(parts) });
+
+export const deleteFromInventory = (id) => request(`inventory/${id}`, { method: 'DELETE' });

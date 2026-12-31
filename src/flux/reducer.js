@@ -2,7 +2,7 @@ import {
     INTAKE_STARTED, INTAKE_LOOKUP_SUCCESS, INTAKE_FAILURE, INTAKE_RESET, INTAKE_SAVE_STARTED, INTAKE_SAVE_SUCCESS, INTAKE_SAVE_FAILURE,
     PARTS_STARTED, PARTS_SUCCESS, PARTS_FAILURE, PART_TOGGLED,
     SALVAGE_ANSWERED, REGISTRY_STARTED, REGISTRY_SUCCESS, REGISTRY_FAILURE,
-    INVENTORY_STARTED, INVENTORY_SUCCESS, INVENTORY_FAILURE,
+    INVENTORY_STARTED, INVENTORY_SUCCESS, INVENTORY_FAILURE, INVENTORY_PART_REMOVED,
     HISTORY_STARTED, HISTORY_SUCCESS, HISTORY_FAILURE,
     DISPOSAL_STARTED, DISPOSAL_FAILURE, DISPOSAL_RESET, PARTS_MOVED, VEHICLE_DISCARDED,
 } from '../actions/actionTypes';
@@ -55,6 +55,10 @@ export default function reducer(state, action) {
             return { ...state, inventory: { loading: false, error: null, data: action.payload.parts } };
         case INVENTORY_FAILURE:
             return { ...state, inventory: { ...state.inventory, loading: false, error: action.payload.error } };
+        case INVENTORY_PART_REMOVED: {
+            const data = state.inventory.data.filter((p) => p._id !== action.payload.id);
+            return { ...state, inventory: { ...state.inventory, data } };
+        }
         case HISTORY_STARTED:
             return { ...state, history: { ...state.history, loading: true, error: null } };
         case HISTORY_SUCCESS:
