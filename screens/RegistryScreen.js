@@ -1,7 +1,11 @@
 import React, { Component } from 'react';
-import { View, Text, FlatList, Button, Pressable, StyleSheet } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import AppContext from '../context/AppContext';
 import { fetchRegistry } from '../context/RegistryActions';
+import AppButton from '../components/AppButton';
+import Card from '../components/Card';
+import ErrorBox from '../components/ErrorBox';
+import theme from '../config/theme';
 
 class RegistryScreen extends Component {
     static contextType = AppContext;
@@ -15,13 +19,10 @@ class RegistryScreen extends Component {
     };
 
     renderItem = ({ item }) => (
-        <Pressable
-            style={styles.item}
-            onPress={() => this.props.navigation.navigate('Vehicle', { id: item._id })}
-        >
+        <Card onPress={() => this.props.navigation.navigate('Vehicle', { id: item._id })}>
             <Text style={styles.model}>{item.model || 'Unknown model'}</Text>
             <Text style={styles.vin}>{item.vin}</Text>
-        </Pressable>
+        </Card>
     );
 
     render() {
@@ -30,8 +31,8 @@ class RegistryScreen extends Component {
         if (error) {
             return (
                 <View style={styles.center}>
-                    <Text style={styles.error}>{error}</Text>
-                    <Button title="Retry" onPress={this.loadRegistry} />
+                    <ErrorBox message={error} />
+                    <AppButton title="Retry" onPress={this.loadRegistry} />
                 </View>
             );
         }
@@ -53,11 +54,9 @@ class RegistryScreen extends Component {
 export default RegistryScreen;
 
 const styles = StyleSheet.create({
-    list: { padding: 16 },
-    item: { borderWidth: 1, borderColor: '#999', borderRadius: 8, padding: 12, marginBottom: 8 },
-    model: { fontSize: 16, fontWeight: 'bold' },
-    vin: { fontSize: 13, color: '#555', marginTop: 4 },
-    center: { flex: 1, padding: 16, justifyContent: 'center' },
-    error: { color: '#dc2626', marginBottom: 12 },
-    empty: { textAlign: 'center', marginTop: 24 },
+    list: { padding: theme.padding },
+    model: { fontSize: 17, fontWeight: 'bold', color: theme.colors.text },
+    vin: { fontSize: 13, color: theme.colors.muted, marginTop: 4 },
+    center: { flex: 1, padding: theme.padding, justifyContent: 'center' },
+    empty: { textAlign: 'center', marginTop: 24, color: theme.colors.text },
 });

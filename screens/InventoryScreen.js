@@ -1,7 +1,11 @@
 import React, { Component } from 'react';
-import { View, Text, FlatList, Button, Pressable, Alert, StyleSheet } from 'react-native';
+import { View, Text, FlatList, Alert, StyleSheet } from 'react-native';
 import AppContext from '../context/AppContext';
 import { fetchInventory, sellParts } from '../context/InventoryActions';
+import AppButton from '../components/AppButton';
+import Card from '../components/Card';
+import ErrorBox from '../components/ErrorBox';
+import theme from '../config/theme';
 
 class InventoryScreen extends Component {
     static contextType = AppContext;
@@ -39,8 +43,8 @@ class InventoryScreen extends Component {
     };
 
     renderItem = ({ item }) => (
-        <Pressable
-            style={[styles.item, this.state.selected.includes(item._id) && styles.itemSelected]}
+        <Card
+            selected={this.state.selected.includes(item._id)}
             onPress={() => this.togglePart(item._id)}
             disabled={this.context.state.inventory.loading}
         >
@@ -51,7 +55,7 @@ class InventoryScreen extends Component {
                 From: {item.associatedMake} {item.associatedModel} ({item.associatedYear || 'unknown year'})
             </Text>
             <Text style={styles.vin}>{item.associatedVIN}</Text>
-        </Pressable>
+        </Card>
     );
 
     render() {
@@ -60,8 +64,8 @@ class InventoryScreen extends Component {
         if (error) {
             return (
                 <View style={styles.center}>
-                    <Text style={styles.error}>{error}</Text>
-                    <Button title="Retry" onPress={this.loadInventory} />
+                    <ErrorBox message={error} />
+                    <AppButton title="Retry" onPress={this.loadInventory} />
                 </View>
             );
         }
@@ -82,7 +86,7 @@ class InventoryScreen extends Component {
                     contentContainerStyle={styles.list}
                 />
                 <View style={styles.footer}>
-                    <Button
+                    <AppButton
                         title={`Sell selected (${ids.length})`}
                         onPress={() => this.onSellPress(ids)}
                         disabled={loading || ids.length === 0}
@@ -97,14 +101,11 @@ export default InventoryScreen;
 
 const styles = StyleSheet.create({
     screen: { flex: 1 },
-    list: { padding: 16 },
-    footer: { padding: 16 },
-    itemSelected: { borderColor: '#2563eb', backgroundColor: '#dbeafe' },
-    item: { borderWidth: 1, borderColor: '#999', borderRadius: 8, padding: 12, marginBottom: 8 },
-    title: { fontSize: 16, fontWeight: 'bold' },
-    detail: { fontSize: 14, marginTop: 4 },
-    vin: { fontSize: 13, color: '#555', marginTop: 4 },
-    center: { flex: 1, padding: 16, justifyContent: 'center' },
-    error: { color: '#dc2626', marginBottom: 12 },
-    empty: { textAlign: 'center', marginTop: 24 },
+    list: { padding: theme.padding },
+    footer: { padding: theme.padding },
+    title: { fontSize: 17, fontWeight: 'bold', color: theme.colors.text },
+    detail: { fontSize: 14, marginTop: 4, color: theme.colors.text },
+    vin: { fontSize: 13, color: theme.colors.muted, marginTop: 4 },
+    center: { flex: 1, padding: theme.padding, justifyContent: 'center' },
+    empty: { textAlign: 'center', marginTop: 24, color: theme.colors.text },
 });

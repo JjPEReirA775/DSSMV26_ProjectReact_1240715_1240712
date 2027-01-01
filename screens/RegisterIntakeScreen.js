@@ -1,7 +1,11 @@
 import React, { Component } from 'react';
-import { View, Text, TextInput, Button, ScrollView, Pressable, StyleSheet } from 'react-native';
+import { View, Text, TextInput, ScrollView, StyleSheet } from 'react-native';
 import AppContext from '../context/AppContext';
 import { lookupVehicle, submitIntake, intakeReset, partToggled, answerSalvageable } from '../context/IntakeActions';
+import AppButton from '../components/AppButton';
+import Card from '../components/Card';
+import ErrorBox from '../components/ErrorBox';
+import theme from '../config/theme';
 
 class RegisterIntakeScreen extends Component {
     static contextType = AppContext;
@@ -29,7 +33,7 @@ class RegisterIntakeScreen extends Component {
         const parts = this.context.state.parts;
 
         return (
-            <ScrollView contentContainerStyle={styles.container}>
+            <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
                 <Text style={styles.label}>Vehicle VIN</Text>
 
                 <TextInput
@@ -37,33 +41,44 @@ class RegisterIntakeScreen extends Component {
                     value={this.state.vin}
                     onChangeText={(vin) => this.setState({ vin })}
                     placeholder="17-character VIN"
+                    placeholderTextColor={theme.colors.muted}
                     autoCapitalize="characters"
                     autoCorrect={false}
                     maxLength={17}
                 />
 
-                {error && <Text style={styles.error}>{error}</Text>}
-                {loading && <Text>Loading...</Text>}
+                <ErrorBox message={error} />
+                {loading && <Text style={styles.status}>Loading...</Text>}
                 {vehicle && (
-                    <Text style={styles.result}>
-                        {vehicle.make} {vehicle.model} ({vehicle.year})
-                    </Text>
+                    <Card>
+                        <Text style={styles.result}>
+                            {vehicle.make} {vehicle.model} ({vehicle.year})
+                        </Text>
+                    </Card>
                 )}
 
-                <Button title="Confirm" onPress={this.onConfirmPress} disabled={loading || parts.loading} />
-                {saved && <Text style={styles.result}>Vehicle registered successfully.</Text>}
+                <AppButton title="Confirm" onPress={this.onConfirmPress} disabled={loading || parts.loading} />
+                {saved && (
+                    <Card style={styles.success}>
+                        <Text style={styles.result}>Vehicle registered successfully.</Text>
+                    </Card>
+                )}
 
                 {vehicle && (
                     <View style={styles.question}>
                         <Text style={styles.label}>Is this vehicle salvageable?</Text>
                         <View style={styles.answers}>
-                            <Button
+                            <AppButton
                                 title="Yes"
+                                style={styles.answer}
+                                selected={salvageable === true}
                                 onPress={() => answerSalvageable(true, vehicle, this.context.dispatch)}
                                 disabled={parts.loading || salvageable === true}
                             />
-                            <Button
+                            <AppButton
                                 title="No"
+                                style={styles.answer}
+                                selected={salvageable === false}
                                 onPress={() => answerSalvageable(false, vehicle, this.context.dispatch)}
                                 disabled={parts.loading || salvageable === false}
                             />
@@ -71,31 +86,31 @@ class RegisterIntakeScreen extends Component {
                     </View>
                 )}
 
-                {salvageable === false && <Text>Vehicle is not salvageable.</Text>}
+                {salvageable === false && <Text style={styles.status}>Vehicle is not salvageable.</Text>}
 
                 {salvageable === true && (
                     <View>
-                        {parts.loading && <Text>Loading parts...</Text>}
-                        {parts.error && <Text style={styles.error}>{parts.error}</Text>}
-                        {parts.items && parts.items.length === 0 && <Text>No parts found.</Text>}
+                        {parts.loading && <Text style={styles.status}>Loading parts...</Text>}
+                        <ErrorBox message={parts.error} />
+                        {parts.items && parts.items.length === 0 && <Text style={styles.status}>No parts found.</Text>}
                         {parts.items && parts.items.map((part) => (
-                            <Pressable
+                            <Card
                                 key={part._id}
-                                style={[styles.part, parts.selected.includes(part._id) && styles.partSelected]}
+                                selected={parts.selected.includes(part._id)}
                                 onPress={() => this.context.dispatch(partToggled(part._id))}
                             >
-                                <Text>
+                                <Text style={styles.partText}>
                                     {parts.selected.includes(part._id) ? '☑' : '☐'} {part.name ?? JSON.stringify(part)}
                                 </Text>
-                            </Pressable>
+                            </Card>
                         ))}
                         {parts.items && parts.items.length > 0 && (
-                            <Text style={styles.result}>Selected: {parts.selected.length}</Text>
+                            <Text style={styles.status}>Selected: {parts.selected.length}</Text>
                         )}
                     </View>
                 )}
                 {vehicle && (
-                    <Button
+                    <AppButton
                         title="Save vehicle"
                         onPress={this.onSavePress}
                         disabled={loading || parts.loading || salvageable === null}
@@ -109,13 +124,22 @@ class RegisterIntakeScreen extends Component {
 export default RegisterIntakeScreen;
 
 const styles = StyleSheet.create({
-    container: { flexGrow: 1, padding: 16, justifyContent: 'center' },
-    label: { fontSize: 16, marginBottom: 8 },
-    input: { borderWidth: 1, borderColor: '#999', borderRadius: 8, padding: 12, marginBottom: 12 },
-    error: { color: '#dc2626', marginBottom: 12 },
-    result: { fontSize: 16, marginBottom: 12 },
-    question: { marginTop: 16, marginBottom: 12 },
-    answers: { flexDirection: 'row', justifyContent: 'space-around' },
-    part: { borderWidth: 1, borderColor: '#999', borderRadius: 8, padding: 12, marginTop: 8 },
-    partSelected: { borderColor: '#2563eb', backgroundColor: '#dbeafe' },
+    container: { flexGrow: 1, padding: theme.padding, justifyContent: 'center', gap: 12 },
+    label: { fontSize: 16, fontWeight: '600', color: theme.colors.text },
+    input: {
+        backgroundColor: theme.colors.input,
+        borderWidth: 1,
+        borderColor: theme.colors.cardBorder,
+        borderRadius: theme.radius,
+        padding: 14,
+        fontSize: 16,
+        color: theme.colors.text,
+    },
+    status: { color: theme.colors.text },
+    result: { fontSize: 16, color: theme.colors.text },
+    success: { borderColor: theme.colors.primary },
+    question: { marginTop: 8, gap: 12 },
+    answers: { flexDirection: 'row', gap: 12 },
+    answer: { flex: 1 },
+    partText: { fontSize: 16, color: theme.colors.text },
 });

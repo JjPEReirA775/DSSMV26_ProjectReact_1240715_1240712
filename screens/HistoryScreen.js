@@ -1,7 +1,11 @@
 import React, { Component } from 'react';
-import { View, Text, FlatList, Button, StyleSheet } from 'react-native';
+import { View, Text, FlatList, StyleSheet } from 'react-native';
 import AppContext from '../context/AppContext';
 import { fetchHistory } from '../context/HistoryActions';
+import AppButton from '../components/AppButton';
+import Card from '../components/Card';
+import ErrorBox from '../components/ErrorBox';
+import theme from '../config/theme';
 
 class HistoryScreen extends Component {
     static contextType = AppContext;
@@ -15,12 +19,12 @@ class HistoryScreen extends Component {
     };
 
     renderItem = ({ item }) => (
-        <View style={styles.item}>
+        <Card>
             <Text style={styles.title}>
                 {item.make} {item.model} ({item.year || 'unknown year'})
             </Text>
             <Text style={styles.vin}>{item.vin}</Text>
-        </View>
+        </Card>
     );
 
     render() {
@@ -29,8 +33,8 @@ class HistoryScreen extends Component {
         if (error) {
             return (
                 <View style={styles.center}>
-                    <Text style={styles.error}>{error}</Text>
-                    <Button title="Retry" onPress={this.loadHistory} />
+                    <ErrorBox message={error} />
+                    <AppButton title="Retry" onPress={this.loadHistory} />
                 </View>
             );
         }
@@ -52,12 +56,9 @@ class HistoryScreen extends Component {
 export default HistoryScreen;
 
 const styles = StyleSheet.create({
-    list: { padding: 16 },
-    item: { borderWidth: 1, borderColor: '#999', borderRadius: 8, padding: 12, marginBottom: 8 },
-    title: { fontSize: 16, fontWeight: 'bold' },
-    detail: { fontSize: 14, marginTop: 4 },
-    vin: { fontSize: 13, color: '#555', marginTop: 4 },
-    center: { flex: 1, padding: 16, justifyContent: 'center' },
-    error: { color: '#dc2626', marginBottom: 12 },
-    empty: { textAlign: 'center', marginTop: 24 },
+    list: { padding: theme.padding },
+    title: { fontSize: 17, fontWeight: 'bold', color: theme.colors.text },
+    vin: { fontSize: 13, color: theme.colors.muted, marginTop: 4 },
+    center: { flex: 1, padding: theme.padding, justifyContent: 'center' },
+    empty: { textAlign: 'center', marginTop: 24, color: theme.colors.text },
 });

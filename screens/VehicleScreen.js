@@ -1,7 +1,11 @@
 import React, { Component } from 'react';
-import { View, Text, Button, ScrollView, Pressable, Alert, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, Alert, StyleSheet } from 'react-native';
 import AppContext from '../context/AppContext';
 import { movePartsToInventory, discardVehicle, disposalReset } from '../context/VehicleActions';
+import AppButton from '../components/AppButton';
+import Card from '../components/Card';
+import ErrorBox from '../components/ErrorBox';
+import theme from '../config/theme';
 
 class VehicleScreen extends Component {
     static contextType = AppContext;
@@ -58,37 +62,40 @@ class VehicleScreen extends Component {
 
         return (
             <ScrollView contentContainerStyle={styles.container}>
-                <Text style={styles.title}>
-                    {vehicle.make} {vehicle.model} ({vehicle.year || 'unknown year'})
-                </Text>
-                <Text style={styles.vin}>{vehicle.vin}</Text>
+                <Card>
+                    <Text style={styles.title}>
+                        {vehicle.make} {vehicle.model} ({vehicle.year || 'unknown year'})
+                    </Text>
+                    <Text style={styles.vin}>{vehicle.vin}</Text>
+                </Card>
 
-                {disposal.error && <Text style={styles.error}>{disposal.error}</Text>}
-                {disposal.loading && <Text>Saving...</Text>}
+                <ErrorBox message={disposal.error} />
+                {disposal.loading && <Text style={styles.status}>Saving...</Text>}
 
+                <Text style={styles.section}>Parts</Text>
                 {vehicle.parts.length === 0 && <Text style={styles.empty}>No parts on this vehicle.</Text>}
                 {vehicle.parts.map((part, index) => (
-                    <Pressable
+                    <Card
                         key={index}
-                        style={[styles.part, selected.includes(index) && styles.partSelected]}
+                        selected={selected.includes(index)}
                         onPress={() => this.togglePart(index)}
                         disabled={disposal.loading}
                     >
-                        <Text>
+                        <Text style={styles.partText}>
                             {selected.includes(index) ? '☑' : '☐'} {part.name ?? JSON.stringify(part)}
                         </Text>
-                    </Pressable>
+                    </Card>
                 ))}
 
                 <View style={styles.actions}>
-                    <Button
+                    <AppButton
                         title="Move selected to Inventory"
                         onPress={() => this.onMovePress(vehicle)}
                         disabled={disposal.loading || selected.length === 0}
                     />
-                    <Button
+                    <AppButton
                         title="Discard vehicle"
-                        color="#dc2626"
+                        danger
                         onPress={() => this.onDiscardPress(vehicle)}
                         disabled={disposal.loading}
                     />
@@ -101,12 +108,12 @@ class VehicleScreen extends Component {
 export default VehicleScreen;
 
 const styles = StyleSheet.create({
-    container: { padding: 16 },
-    title: { fontSize: 18, fontWeight: 'bold' },
-    vin: { fontSize: 13, color: '#555', marginTop: 4, marginBottom: 12 },
-    part: { borderWidth: 1, borderColor: '#999', borderRadius: 8, padding: 12, marginTop: 8 },
-    partSelected: { borderColor: '#2563eb', backgroundColor: '#dbeafe' },
-    actions: { marginTop: 24, gap: 12 },
-    error: { color: '#dc2626', marginBottom: 12 },
-    empty: { textAlign: 'center', marginTop: 24 },
+    container: { padding: theme.padding },
+    title: { fontSize: 18, fontWeight: 'bold', color: theme.colors.text },
+    vin: { fontSize: 13, color: theme.colors.muted, marginTop: 4 },
+    section: { fontSize: 16, fontWeight: '600', color: theme.colors.text, marginTop: 8, marginBottom: 8 },
+    partText: { fontSize: 16, color: theme.colors.text },
+    status: { color: theme.colors.text, marginBottom: 12 },
+    actions: { marginTop: 16, gap: 12 },
+    empty: { textAlign: 'center', marginTop: 24, color: theme.colors.text },
 });

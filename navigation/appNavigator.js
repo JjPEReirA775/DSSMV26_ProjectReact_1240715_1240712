@@ -1,4 +1,5 @@
 import React from 'react';
+import { View, Image, StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
@@ -9,11 +10,25 @@ import HistoryScreen from '../screens/HistoryScreen';
 import VehicleScreen from '../screens/VehicleScreen';
 
 const Stack = createNativeStackNavigator();
+const background = require('../assets/junkyardBG.png');
 
 export default function AppNavigator() {
     return (
         <NavigationContainer>
-            <Stack.Navigator initialRouteName="Home">
+            <Stack.Navigator
+                initialRouteName="Home"
+                screenLayout={({ children }) => (
+                    <View style={styles.container}>
+                        <Image source={background} style={[StyleSheet.absoluteFill, styles.image]} />
+                        {children}
+                    </View>
+                )}
+                screenOptions={{
+                    headerStyle: { backgroundColor: '#3f342d' },   // castanho escuro, como a garra do ícone
+                    headerTintColor: '#fff',
+                    headerTitleStyle: { fontWeight: 'bold' },
+                }}
+            >
                 <Stack.Screen
                     name="RegisterIntake"
                     component={RegisterIntakeScreen}
@@ -28,3 +43,8 @@ export default function AppNavigator() {
         </NavigationContainer>
     );
 }
+
+const styles = StyleSheet.create({
+    container: { flex: 1 },
+    image: { width: '100%', height: '100%', resizeMode: 'cover' },
+});
